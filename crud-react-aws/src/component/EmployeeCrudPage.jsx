@@ -10,6 +10,8 @@ function EmployeeCrudPage() {
     firstName: "",
     lastName: "",
     email: "",
+    phone: "",
+    address: ""
   });
 
   const [isEditMode, setIsEditMode] = useState(false);
@@ -46,6 +48,8 @@ function EmployeeCrudPage() {
           firstName: formData.firstName,
           lastName: formData.lastName,
           email: formData.email,
+          phone: formData.phone,
+          address: formData.address
         }),
       });
 
@@ -117,6 +121,8 @@ function EmployeeCrudPage() {
       firstName: "",
       lastName: "",
       email: "",
+      phone: "",
+      address: ""
     });
   };
 
@@ -174,6 +180,28 @@ function EmployeeCrudPage() {
         <br />
         <br />
 
+        <input
+          type="phone"
+          name="phone"
+          placeholder="Phone"
+          value={formData.phone}
+          onChange={handleChange}
+        />
+
+        <br />
+        <br />
+
+        <input
+          type="text"
+          name="address"
+          placeholder="Address"
+          value={formData.address}
+          onChange={handleChange}
+        />
+
+        <br />
+        <br />
+
         {isEditMode ? (
           <button onClick={updateEmployee}>
             Update Employee
@@ -209,6 +237,8 @@ function EmployeeCrudPage() {
             <th>First Name</th>
             <th>Last Name</th>
             <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -220,7 +250,8 @@ function EmployeeCrudPage() {
               <td>{employee.firstName}</td>
               <td>{employee.lastName}</td>
               <td>{employee.email}</td>
-
+              <td>{employee.phone}</td>
+              <td>{employee.address}</td>
               <td>
                 <button
                   onClick={() => editEmployee(employee)}

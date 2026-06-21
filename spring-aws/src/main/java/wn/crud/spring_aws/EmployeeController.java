@@ -2,6 +2,7 @@ package wn.crud.spring_aws;
 
 import org.springframework.web.bind.annotation.*;
 import wn.crud.spring_aws.entity.Employee;
+import wn.crud.spring_aws.service.EmployeeServiceImpl;
 
 import java.util.List;
 
@@ -10,30 +11,26 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173") // Vite
 public class EmployeeController {
 
-    List<Employee> employees = List.of(
-            new Employee(1L, "John", "Doe", "john.doe@example.com", null, null),
-            new Employee(2L, "Jane", "Smith", "jane.smith@example.com", null, null),
-            new Employee(3L, "Bob", "Johnson", "bob.johnson@example.com", null, null)
-    );
+    EmployeeServiceImpl employeeServiceImpl;
+    
+    public EmployeeController(EmployeeServiceImpl employeeServiceImpl) {
+        this.employeeServiceImpl = employeeServiceImpl;
+    }
+    
 
     @GetMapping
     public List<Employee> getAllEmployees() {
-        return employees;
+        return employeeServiceImpl.getAllEmployees();
     }
 
     @GetMapping("/{id}")
     public Employee getEmployee(@PathVariable Long id) {
-        return employees.stream()
-                .filter(employee -> employee.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+        return employeeServiceImpl.getEmployeeById(id);
     }
 
     @PostMapping
     public Employee createEmployee(@RequestBody Employee employee) {
-        // Implementation for creating an employee
-        employees.add(employee);
-        return employee; // Placeholder return
+        return employeeServiceImpl.createEmployee(employee);
     }
 
 
@@ -41,16 +38,12 @@ public class EmployeeController {
     public Employee updateEmployee(
             @PathVariable Long id,
             @RequestBody Employee employee) {
-                employees = employees.stream()
-                        .map(e -> e.getId().equals(id) ? employee : e)
-                        .toList();
-                return employee;
+                
+                return employeeServiceImpl.updateEmployee(id, employee);
             }
 
     @DeleteMapping("/{id}")
     public void deleteEmployee(@PathVariable Long id) {
-        employees = employees.stream()
-                .filter(employee -> !employee.getId().equals(id))
-                .toList();
+        employeeServiceImpl.deleteEmployee(id);
     }
 }
